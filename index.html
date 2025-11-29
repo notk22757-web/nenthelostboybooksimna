@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Lost Boy Books</title>
+  <meta name="description" content="Where lost stories find their home">
+
+  <!-- GOOGLE SITE VERIFICATION -->
+  <meta name="google-site-verification" content="44efc0f7a10b0d0c" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=192&h=192&fit=crop&crop=center">
+  <meta name="theme-color" content="#a86f4e">
+  
+  <!-- SOCIAL PREVIEW + ICONS -->
+  <meta property="og:title" content="The Lost Boy Books">
+  <meta property="og:description" content="Original stories & poetry from a lost soul.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&h=630&fit=crop">
+  <meta property="og:url" content="https://nenthelostboybooksimna.netlify.app">
+  <meta name="twitter:card" content="summary_large_image">
+ 
+  <link rel="icon" href="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=192&h=192&fit=crop&crop=center">
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Libre+Baskerville:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --bg: #faf7f2; --text: #3e2f1e; --accent: #a86f4e; --dark: #2c1a0d; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Libre Baskerville', serif; background:var(--bg); color:var(--text); line-height:1.8; }
+    header { background: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1491841573335-f7ba7945728b?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat; height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; color:white; }
+    h1 { font-family:'Playfair Display',serif; font-size:4.5rem; margin-bottom:1rem; text-shadow:0 4px 10px rgba(0,0,0,0.5); }
+    .tagline { font-size:1.5rem; font-style:italic; }
+
+    .container { max-width:1000px; margin:0 auto; padding:2rem; }
+    .books-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:2rem; margin-top:4rem; }
+    .book-card { background:white; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.1); transition:all .4s; }
+    .book-card:hover { transform:translateY(-10px); box-shadow:0 20px 40px rgba(0,0,0,0.15); }
+    .book-cover { height:380px; background:var(--bg) center/cover no-repeat; border-bottom:4px solid var(--accent); }
+    .book-title { font-family:' 'Playfair Display',serif; font-size:1.6rem; text-align:center; padding:1rem; }
+    .btn { padding:0.8rem 1.8rem; background:var(--accent); color:white; border:none; border-radius:50px; cursor:pointer; font-weight:600; transition:all .3s; margin:0.5rem; }
+    .btn:hover { background:var(--dark); transform:scale(1.05); }
+    .btn-danger { background:#c33; }
+    .btn-secondary { background:#666; }
+    .upload-btn { background:#555; font-size:0.9rem; padding:0.6rem 1.2rem; }
+
+    #loginModal { display:flex; position:fixed; inset:0; background:rgba(0,0,0,0.8); align-items:center; justify-content:center; z-index:1000; }
+    .login-box { background:white; padding:3rem; border-radius:16px; text-align:center; width:90%; max-width:400px; box-shadow:0 20px 50px rgba(0,0,0,0.3); }
+    .login-box input { width:100%; padding:1rem; margin:1rem 0; font-size:1.1rem; border:2px solid #ddd; border-radius:8px; }
+
+    #reader, #editor { display:none; position:fixed; inset:0; background:var(--bg); z-index:100; overflow-y:auto; padding:2rem; }
+    .close-btn { position:fixed; top:20px; right:20px; font-size:2rem; background:rgba(0,0,0,0.5); color:white; width:50px; height:50px; border-radius:50%; display:grid; place-items:center; cursor:pointer; z-index:101; }
+    .chapter { max-width:800px; margin:0 auto 4rem; }
+    .chapter h2 { font-family:'Playfair Display',serif; font-size:2.8rem; margin-bottom:1.5rem; color:var(--accent); }
+    .chapter img { max-width:100%; border-radius:12px; margin:1.5rem 0; box-shadow:0 10px 30px rgba(0,0,0,0.15); }
+    .poem-text { text-align:center; font-style:italic; white-space:pre-line; line-height:2.4; font-size:1.3rem; max-width:600px; margin:2rem auto; }
+    .editor-controls { position:sticky; top:0; background:var(--bg); padding:1rem 0; border-bottom:1px solid #ddd; text-align:center; z-index:10; }
+    .mode-toggle button { padding:0.6rem 1.2rem; margin:0 0.5rem; border-radius:30px; }
+    .mode-toggle button.active { background:var(--accent); color:white; }
+    .preview-img { max-width:100%; margin:1rem 0; border-radius:8px; }
+
+    /* COMMENTS SECTION */
+    .comments-section { 
+      max-width: 800px; margin: 4rem auto; padding: 2rem; background: white; border-radius: 16px; 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    }
+    .comment { padding: 1.2rem 0; border-bottom: 1px solid #eee; }
+    .comment:last-child { border-bottom: none; }
+    .comment-meta { font-size: 0.9rem; color: #888; margin-bottom: 0.5rem; font-weight: 600; }
+    .comment-form textarea, .comment-form input { 
+      width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 12px; 
+      font-family: 'Libre Baskerville', serif; margin: 0.8rem 0; 
+    }
+    .comment-form input { margin-bottom: 1rem; }
+    .no-comments { color: #999; font-style: italic; text-align: center; padding: 2rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>The Lost Boy Books</h1>
+      <p class="tagline">Where lost stories find their home</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="ownerControls" style="text-align:center; margin:4rem 0; display:none;">
+      <button class="btn" id="newBookBtn">+ Write a New Book</button>
+    </div>
+    <div class="books-grid" id="booksGrid"></div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal">
+    <div class="login-box">
+      <h2>Owner Access</h2>
+      <p>Enter the secret password</p>
+      <input type="password" id="passwordInput" placeholder="Password" />
+      <button class="btn" id="loginBtn">Enter</button>
+      <p style="margin-top:1rem; font-size:0.9rem; color:#666;">Readers can just browse below.</p>
+      <button class="btn" style="background:none; border:1px solid var(--accent); color:var(--accent);" id="readerBtn">Continue as Reader</button>
+    </div>
+  </div>
+
+  <!-- Reader -->
+  <div id="reader">
+    <div class="close-btn" onclick="this.parentElement.style.display='none'">X</div>
+    <div id="bookContent"></div>
+  </div>
+
+  <!-- Editor -->
+  <div id="editor">
+    <div class="close-btn" onclick="this.parentElement.style.display='none'">X</div>
+    <div class="container">
+      <div class="editor-controls">
+        <input type="text" id="bookTitle" placeholder="Title..." style="font-size:1.8rem; width:100%; max-width:600px; padding:0.5rem; border:none; border-bottom:2px solid var(--accent); font-family:'Playfair Display',serif;">
+
+        <div class="mode-toggle">
+          <button class="btn active" id="storyModeBtn" onclick="setMode('story')">Story</button>
+          <button class="btn" id="poemModeBtn" onclick="setMode('poem')">Poem</button>
+        </div>
+
+        <div style="margin:1rem 0;">
+          <button class="btn upload-btn" onclick="document.getElementById('coverUpload').click()">Upload Cover</button>
+          <input type="file" id="coverUpload" accept="image/*" style="display:none;" onchange="uploadImage(this,'cover')">
+          <div id="coverPreview"></div>
+        </div>
+        <input type="hidden" id="coverUrl">
+        <button class="btn" onclick="saveBook()" style="margin-top:1rem;">Save Book</button>
+      </div>
+
+      <div id="chapters"></div>
+      <div style="text-align:center; margin:3rem 0;">
+        <button class="btn" onclick="addChapter()">+ Add Chapter / Poem</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- SOCIAL LINKS FOOTER -->
+  <div style="text-align:center; padding:4rem 1rem; background:rgba(0,0,0,0.03); margin-top:5rem; font-size:1.3rem; font-family:'Playfair Display',serif;">
+    Follow the lost boy
+    <br><br>
+    <a href="https://pin.it/2G79AJHWA" target="_blank" style="color:#a86f4e; text-decoration:none; margin:0 1.5rem; font-weight:bold;">
+      Pinterest
+    </a>
+    • 
+    <a href="https://www.instagram.com/nekimna_ooo" target="_blank" style="color:#a86f4e; text-decoration:none; margin:0 1.5rem; font-weight:bold;">
+      Instagram
+    </a>
+  </div>
+
+  <div style="text-align:center; padding:2rem; font-size:0.9rem; color:#888;">
+    © 2025 The Lost Boy Books • Written with lost words and found dreams
+  </div>
+ 
+  <script type="module">
+    const firebaseConfig = { apiKey: "AIzaSyB3j5NIewe015RKMAdhD82ZHyDQYBOWCm8", authDomain: "the-lost-boy-books.firebaseapp.com", projectId: "the-lost-boy-books", storageBucket: "the-lost-boy-books.firebasestorage.app", messagingSenderId: "521527808956", appId: "1:521527808956:web:c0fb2764934179834751b9", measurementId: "G-X6ZN0LP77K" };
+    const OWNER_EMAIL = "llegends401@gmail.com";
+
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
+    import { getFirestore, collection, getDocs, doc, getDoc, setDoc, addDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
+    import { getStorage, ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js';
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+    const booksRef = collection(db, 'books');
+    let isOwner = false, currentBookId = null;
+
+    onAuthStateChanged(auth, user => {
+      if (user && user.email === OWNER_EMAIL) {
+        isOwner = true;
+        document.getElementById('ownerControls').style.display = 'block';
+        document.getElementById('loginModal').style.display = 'none';
+        loadBooks();
+      }
+    });
+
+    window.setMode = mode => {
+      document.getElementById('storyModeBtn').classList.toggle('active', mode === 'story');
+      document.getElementById('poemModeBtn').classList.toggle('active', mode === 'poem');
+    };
+
+    window.uploadImage = async (input, type) => {
+      const file = input.files[0]; if (!file) return;
+      document.getElementById('coverPreview').innerHTML = `<img src="${URL.createObjectURL(file)}" class="preview-img">`;
+      const storageRef = ref(storage, 'covers/' + Date.now() + '_' + file.name);
+      await uploadBytes(storageRef, file);
+      const url = await getDownloadURL(storageRef);
+      document.getElementById('coverUrl').value = url;
+    };
+
+    window.addImageToChapter = btn => {
+      const chapterDiv = btn.parentElement;
+      const input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*'; input.style.display = 'none';
+      input.onchange = async () => {
+        const file = input.files[0]; if (!file) return;
+        chapterDiv.querySelector('.chapter-preview').innerHTML = `<img src="${URL.createObjectURL(file)}" class="preview-img">`;
+        const storageRef = ref(storage, 'images/' + Date.now() + '_' + file.name);
+        await uploadBytes(storageRef, file);
+        const url = await getDownloadURL(storageRef);
+        chapterDiv.querySelector('.chapter-image-url').value = url;
+      };
+      input.click();
+    };
+
+    async function loadBooks() {
+      const snapshot = await getDocs(booksRef);
+      const grid = document.getElementById('booksGrid'); grid.innerHTML = '';
+      snapshot.forEach(d => {
+        const book = d.data(); book.id = d.id;
+        const div = document.createElement('div'); div.className = 'book-card';
+        const coverStyle = book.cover ? `background-image:url('${book.cover}')` : 'background:#e8d9c9';
+        let btns = `<button class="btn" onclick="openReader('${book.id}')">Read</button>`;
+        if (isOwner) btns += `<button class="btn btn-secondary" onclick="editBook('\( {book.id}')">Edit</button><button class="btn btn-danger" onclick="deleteBook(' \){book.id}')">Delete</button>`;
+        div.innerHTML = `<div class="book-cover" style="${coverStyle}"></div>
+                         <div class="book-title">${book.title || 'Untitled'}</div>
+                         <div style="text-align:center; padding:0.5rem;">${btns}</div>`;
+        grid.appendChild(div);
+      });
+    }
+
+    // UPDATED openReader WITH COMMENTS
+    window.openReader = async id => {
+      const snap = await getDoc(doc(db, 'books', id));
+      if (!snap.exists()) return;
+      const book = snap.data();
+
+      // Load comments
+      const commentsSnap = await getDocs(collection(db, 'books', id, 'comments'));
+      const commentsHtml = commentsSnap.empty 
+        ? '<p class="no-comments">No comments yet. Be the first to leave one ♡</p>'
+        : commentsSnap.docs.map(c => {
+            const com = c.data();
+            return `<div class="comment">
+                      <div class="comment-meta">\( {com.name || 'Anonymous'} • \){new Date(com.timestamp?.seconds * 1000).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })}</div>
+                      <p style="white-space: pre-wrap;">${com.text}</p>
+                    </div>`;
+          }).join('');
+
+      document.getElementById('bookContent').innerHTML = `
+        <h1 style="text-align:center; font-size:3rem; margin-bottom:2rem;">${book.title}</h1>
+        \( {book.cover ? `<img src=" \){book.cover}" style="width:100%; max-width:500px; border-radius:12px; margin:2rem auto; display:block;">` : ''}
+
+        ${book.chapters.map(ch => `
+          <div class="chapter">
+            <h2>${ch.title || 'Untitled'}</h2>
+            \( {ch.image ? `<img src=" \){ch.image}" style="border-radius:12px; margin:1.5rem 0; box-shadow:0 10px 30px rgba(0,0,0,0.15);">` : ''}
+            <p style="white-space:pre-wrap; font-size:1.2rem;">${ch.text.replace(/\n/g,'<br>')}</p>
+          </div>
+        `).join('')}
+
+        <!-- Comments Section -->
+        <div class="comments-section">
+          <h2 style="text-align:center; margin-bottom:2rem; color:var(--accent);">Reader's Thoughts</h2>
+          <div id="commentsList">${commentsHtml}</div>
+
+          <div class="comment-form" style="margin-top:3rem;">
+            <h3>Leave a thought ♡</h3>
+            <input type="text" id="commentName" placeholder="Your name (optional)">
+            <textarea id="commentText" placeholder="Share what this story made you feel..." rows="4"></textarea>
+            <button class="btn" onclick="submitComment('${id}')">Send Comment</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('reader').style.display = 'block';
+    };
+
+    // Submit comment function
+    window.submitComment = async (bookId) => {
+      const name = document.getElementById('commentName').value.trim() || 'Anonymous';
+      const text = document.getElementById('commentText').value.trim();
+      if (!text) return alert('Please write something before sending ♡');
+
+      try {
+        await addDoc(collection(db, 'books', bookId, 'comments'), {
+          name,
+          text,
+          timestamp: new Date()
+        });
+        alert('Thank you! Your words have been added ♡');
+        document.getElementById('commentText').value = '';
+        document.getElementById('commentName').value = '';
+        openReader(bookId); // refresh
+      } catch (e) {
+        alert('Couldn’t send comment. Try again.');
+      }
+    };
+
+    document.getElementById('loginBtn').onclick = () => {
+      const pwd = document.getElementById('passwordInput').value.trim();
+      if (pwd) signInWithEmailAndPassword(auth, OWNER_EMAIL, pwd).catch(() => alert('Wrong password'));
+    };
+    document.getElementById('readerBtn').onclick = () => { document.getElementById('loginModal').style.display = 'none'; loadBooks(); };
+    document.getElementById('newBookBtn').onclick = () => openEditor();
+
+    window.openEditor = async (id = null) => {
+      if (!isOwner) return;
+      currentBookId = id;
+      document.getElementById('editor').style.display = 'block';
+      document.getElementById('bookTitle').value = ''; 
+      document.getElementById('coverUrl').value = ''; 
+      document.getElementById('coverPreview').innerHTML = '';
+      document.getElementById('chapters').innerHTML = '';
+      addChapter();
+      if (id) {
+        const snap = await getDoc(doc(db, 'books', id));
+        if (snap.exists()) {
+          const b = snap.data();
+          document.getElementById('bookTitle').value = b.title || '';
+          if (b.cover) { document.getElementById('coverUrl').value = b.cover; document.getElementById('coverPreview').innerHTML = `<img src="${b.cover}" class="preview-img">`; }
+          document.getElementById('chapters').innerHTML = '';
+          b.chapters.forEach(ch => {
+            const div = document.createElement('div'); div.className = 'chapter';
+            div.innerHTML = `
+              <input type="text" class="chapter-title" value="${ch.title || ''}">
+              <textarea class="chapter-text" style="width:100%; min-height:300px; padding:1rem; border:1px solid #ddd; border-radius:8px; margin:1rem 0;">${ch.text || ''}</textarea>
+              <button class="btn upload-btn" onclick="addImageToChapter(this)">Change Image</button>
+              \( {ch.image ? `<div class="chapter-preview"><img src=" \){ch.image}" class="preview-img"></div>` : '<div class="chapter-preview"></div>'}
+              <input type="hidden" class="chapter-image-url" value="${ch.image || ''}">
+              <button class="btn btn-danger" onclick="this.parentElement.remove()" style="margin-top:1rem;">Remove</button>
+            `;
+            document.getElementById('chapters').appendChild(div);
+          });
+        }
+      }
+    };
+
+    window.addChapter = () => {
+      const div = document.createElement('div'); div.className = 'chapter';
+      div.innerHTML = `
+        <input type="text" class="chapter-title" placeholder="Chapter / Poem Title...">
+        <textarea class="chapter-text" placeholder="Write here..." style="width:100%; min-height:300px; padding:1rem; border:1px solid #ddd; border-radius:8px; margin:1rem 0;"></textarea>
+        <button class="btn upload-btn" onclick="addImageToChapter(this)">Add Image</button>
+        <div class="chapter-preview"></div>
+        <input type="hidden" class="chapter-image-url">
+        <button class="btn btn-danger" onclick="this.parentElement.remove()" style="margin-top:1rem;">Remove</button>
+      `;
+      document.getElementById('chapters').appendChild(div);
+    };
+
+    window.saveBook = async () => {
+      const title = document.getElementById('bookTitle').value.trim() || 'Untitled';
+      const cover = document.getElementById('coverUrl').value;
+      const chapters = [];
+      document.querySelectorAll('#chapters .chapter').forEach(el => {
+        const ch = {
+          title: el.querySelector('.chapter-title').value.trim() || 'Untitled',
+          text: el.querySelector('.chapter-text').value,
+          image: el.querySelector('.chapter-image-url').value
+        };
+        if (ch.text.trim() || ch.image) chapters.push(ch);
+      });
+      if (chapters.length === 0) return alert('Add at least one chapter');
+      const book = { title, cover, chapters };
+      try {
+        if (currentBookId) await setDoc(doc(db, 'books', currentBookId), book);
+        else await addDoc(booksRef, book);
+        alert('Published!');
+        document.getElementById('editor').style.display = 'none';
+        loadBooks();
+      } catch (e) { alert('Save failed: ' + e.message); }
+    };
+
+    window.editBook = id => openEditor(id);
+    window.deleteBook = async id => { if (confirm('Delete forever?')) { await deleteDoc(doc(db, 'books', id)); loadBooks(); }};
+
+    d
